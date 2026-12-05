@@ -1,0 +1,23 @@
+# Repository defaults only. Measured calibration data belongs in data/calibration/.
+[paths]
+videos = "data/raw/videos"
+calibration = "data/calibration"
+processed = "data/processed"
+annotations = "data/annotations"
+outputs = "outputs"
+robot_assets = "third_party"
+
+[conventions]
+length_unit = "metre"
+time_unit = "second"
+quaternion_order = "xyzw"
+transform_notation = "T_A_B maps coordinates from frame B into frame A"
+camera_axes = "+x right, +y down, +z forward (OpenCV)"
+table_axes = "right-handed; +z up; choose and measure +x before calibration"
+simulation_axes = "right-handed; +z up"
+
+[tracking]
+dictionary = "DICT_4X4_50"
+object_marker_id = 0
+# Measure marker edge length and marker/object offset before estimating metric pose.
+# No assumed dimensions, camera intrinsics, or identity calibrations are supplied.

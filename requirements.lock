@@ -1,0 +1,28 @@
+# Resolved for Python 3.12 on Linux x86_64. Includes runtime, dev, and build tools.
+# Install with make setup; direct dependencies are declared in pyproject.toml.
+absl-py==2.5.1
+av==19.0.2
+contourpy==1.4.0
+cycler==0.12.1
+etils==1.15.0
+fonttools==4.69.1
+fsspec==2026.9.0
+glfw==2.11.0
+kiwisolver==1.5.1
+matplotlib==3.11.2
+mujoco==3.17.0
+numpy==2.5.5
+opencv-contrib-python-headless==4.14.0.94
+packaging==26.4
+pillow==13.0.0
+PyOpenGL==3.1.10
+pyparsing==3.3.3
+python-dateutil==4.0.0
+ruff==0.17.6
+scipy==1.18.1
+setuptools==84.2.1
+typing_extensions==4.16.0
+tzdata==2026.6
+websockets==17.4
+wheel==0.48.0
+zipp==4.1.2
