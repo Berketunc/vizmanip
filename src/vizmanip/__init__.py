@@ -1,1 +1,1 @@
-"""Video-guided manipulation workspace; task implementation is pending."""
+"""Video-guided manipulation workspace with calibration tools; robot execution is pending."""

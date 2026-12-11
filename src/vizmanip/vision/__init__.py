@@ -1,1 +1,1 @@
-"""Camera calibration and marker tracking (M0–M1; implementation pending)."""
+"""Camera calibration, table-frame estimation, and measured marker tracking checks."""

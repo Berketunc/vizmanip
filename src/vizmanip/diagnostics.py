@@ -3,11 +3,13 @@
 import io
 import platform
 from collections.abc import Callable
+from functools import partial
 from importlib.metadata import version
 from pathlib import Path
 
 
 def check_aruco() -> None:
+    """Verify ArUco API."""
     import cv2
     import numpy as np
 
@@ -20,6 +22,7 @@ def check_aruco() -> None:
 
 
 def check_transforms() -> None:
+    """Verify a SciPy rotation and NumPy rigid-transform round trip."""
     import numpy as np
     from scipy.spatial.transform import Rotation
 
@@ -31,6 +34,7 @@ def check_transforms() -> None:
 
 
 def check_video() -> None:
+    """Verify video encoding and decoding preserve known presentation timestamps."""
     import av
     import numpy as np
 
@@ -56,6 +60,7 @@ def check_video() -> None:
 
 
 def check_plotting() -> None:
+    """Verify that a 3D diagnostic plot can render without a desktop display."""
     from matplotlib.backends.backend_agg import FigureCanvasAgg
     from matplotlib.figure import Figure
 
@@ -66,6 +71,7 @@ def check_plotting() -> None:
 
 
 def check_physics(render: Path | None) -> None:
+    """Verify MuJoCo contacts using a falling sphere and optionally save a rendered frame."""
     import mujoco
     import numpy as np
 
@@ -101,6 +107,7 @@ def check_physics(render: Path | None) -> None:
 
 
 def run(render: Path | None = None) -> int:
+    """Report installed versions and run independent checks, returning failure status."""
     print(f"Python {platform.python_version()} ({platform.system()})")
     failures = 0
     for package in (
@@ -121,7 +128,7 @@ def run(render: Path | None = None) -> int:
         ("3D coordinate transforms", check_transforms),
         ("video encoding, decoding, and frame timestamps", check_video),
         ("headless 3D plotting", check_plotting),
-        ("MuJoCo physics and contacts", lambda: check_physics(render)),
+        ("MuJoCo physics and contacts", partial(check_physics, render)),
     ]
     for label, check in checks:
         try:

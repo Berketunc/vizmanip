@@ -19,5 +19,9 @@ simulation_axes = "right-handed; +z up"
 [tracking]
 dictionary = "DICT_4X4_50"
 object_marker_id = 0
-# Measure marker edge length and marker/object offset before estimating metric pose.
-# No assumed dimensions, camera intrinsics, or identity calibrations are supplied.
+marker_length_m = 0.100 # 100 mm outer black-square edge, excluding white paper margin.
+
+[object]
+kind = "book"
+# Measure book dimensions and marker-to-book offset before object-centre reconstruction.
+# No assumed book dimensions, camera intrinsics, or identity calibrations are supplied.
