@@ -10,6 +10,15 @@ dist/
 .env.*
 !.env.example
 .DS_Store
+# Keep recorded videos local, including files copied into the repository root.
+*.[mM][oO][vV]
+*.[mM][pP]4
+*.[mM]4[vV]
+*.[mM][kK][vV]
+*.[aA][vV][iI]
+*.[wW][eE][bB][mM]
+*.[mM][tT][sS]
+*.[mM]2[tT][sS]
 /data/**
 !/data/**/
 !/data/**/.gitkeep
